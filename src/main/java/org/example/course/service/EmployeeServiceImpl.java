@@ -1,57 +1,59 @@
 package org.example.course.service;
 
-import jakarta.transaction.Transactional;
-import org.example.course.dao.EmployeeDAO;
-import org.example.course.dao.EmployeeDAOImpl;
 import org.example.course.entity.Employee;
-import org.springframework.http.HttpStatus;
+import org.example.course.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
-
 @Service
-public class EmployeeServiceImpl implements EmployeeService{
+// readOnly=true au niveau classe : la plupart des methodes ne font que lire.
+// Chaque methode d'ecriture repasse en lecture-ecriture avec sa propre annotation @Transactional.
+@Transactional(readOnly = true)
+public class EmployeeServiceImpl implements EmployeeService {
 
-    private final EmployeeDAO employeeDAO;
+    private final EmployeeRepository employeeRepository;
 
-    public EmployeeServiceImpl(EmployeeDAO employeeDAO) {
-        this.employeeDAO = employeeDAO;
+    public EmployeeServiceImpl(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
     }
 
     @Override
     public List<Employee> findAll() {
-        return employeeDAO.findAll();
+        return employeeRepository.findAllByOrderByLastNameAscFirstNameAsc();
     }
 
     @Override
     public Optional<Employee> findById(Integer id) {
-        return Optional.ofNullable(employeeDAO.findById(id));
+        return employeeRepository.findById(id);
     }
 
     @Override
     @Transactional
     public Employee save(Employee employee) {
         employee.setId(null);
-        employeeDAO.save(employee);
-        return employee;
+        return employeeRepository.save(employee);
     }
 
     @Override
     @Transactional
     public Optional<Employee> update(Integer id, Employee employee) {
-        if (employeeDAO.findById(id) == null) {
+        if (!employeeRepository.existsById(id)) {
             return Optional.empty();
         }
         employee.setId(id);
-        return Optional.of(employeeDAO.update(employee));
+        return Optional.of(employeeRepository.save(employee));
     }
 
     @Override
     @Transactional
     public boolean deleteById(Integer id) {
-        return employeeDAO.deleteById(id);
+        if (!employeeRepository.existsById(id)) {
+            return false;
+        }
+        employeeRepository.deleteById(id);
+        return true;
     }
 }
