@@ -1,12 +1,12 @@
 package org.example.course.service;
 
 import org.example.course.entity.Employee;
+import org.example.course.exception.EmployeeNotFoundException;
 import org.example.course.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 // readOnly=true au niveau classe : la plupart des methodes ne font que lire.
@@ -26,8 +26,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Optional<Employee> findById(Integer id) {
-        return employeeRepository.findById(id);
+    public Employee findById(Integer id) {
+        return employeeRepository.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException(id));
     }
 
     @Override
@@ -39,21 +40,20 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     @Transactional
-    public Optional<Employee> update(Integer id, Employee employee) {
+    public Employee update(Integer id, Employee employee) {
         if (!employeeRepository.existsById(id)) {
-            return Optional.empty();
+            throw new EmployeeNotFoundException(id);
         }
         employee.setId(id);
-        return Optional.of(employeeRepository.save(employee));
+        return employeeRepository.save(employee);
     }
 
     @Override
     @Transactional
-    public boolean deleteById(Integer id) {
+    public void deleteById(Integer id) {
         if (!employeeRepository.existsById(id)) {
-            return false;
+            throw new EmployeeNotFoundException(id);
         }
         employeeRepository.deleteById(id);
-        return true;
     }
 }

@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api")
@@ -33,7 +32,7 @@ public class EmployeeRestController {
 
     @GetMapping("/employees/{id}")
     public Employee findById(@PathVariable Integer id) {
-        return employeeService.findById(id).orElseThrow(() -> notFound(id));
+        return employeeService.findById(id);
     }
 
     @PostMapping("/employees")
@@ -44,18 +43,12 @@ public class EmployeeRestController {
 
     @PutMapping("/employees/{id}")
     public Employee updateEmployee(@PathVariable Integer id, @RequestBody Employee employee) {
-        return employeeService.update(id, employee).orElseThrow(() -> notFound(id));
+        return employeeService.update(id, employee);
     }
 
     @DeleteMapping("/employees/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteEmployee(@PathVariable Integer id) {
-        if (!employeeService.deleteById(id)) {
-            throw notFound(id);
-        }
-    }
-
-    private ResponseStatusException notFound(Integer id) {
-        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found - " + id);
+        employeeService.deleteById(id);
     }
 }
