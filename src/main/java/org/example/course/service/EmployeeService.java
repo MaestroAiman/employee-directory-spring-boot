@@ -1,18 +1,19 @@
 package org.example.course.service;
 
-import org.example.course.entity.Employee;
+import org.example.course.dto.EmployeeRequest;
+import org.example.course.dto.EmployeeResponse;
 
 import java.util.List;
 
 public interface EmployeeService {
 
-    List<Employee> findAll();
+    List<EmployeeResponse> findAll();
 
-    Employee findById(Integer id);
+    EmployeeResponse findById(Integer id);
 
-    Employee save(Employee employee);
+    EmployeeResponse save(EmployeeRequest request);
 
-    Employee update(Integer id, Employee employee);
+    EmployeeResponse update(Integer id, EmployeeRequest request);
 
     void deleteById(Integer id);
 }

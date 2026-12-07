@@ -2,7 +2,8 @@ package org.example.course.rest;
 
 import java.util.List;
 
-import org.example.course.entity.Employee;
+import org.example.course.dto.EmployeeRequest;
+import org.example.course.dto.EmployeeResponse;
 import org.example.course.service.EmployeeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,24 +27,24 @@ public class EmployeeRestController {
     }
 
     @GetMapping("/employees")
-    public List<Employee> findAll() {
+    public List<EmployeeResponse> findAll() {
         return employeeService.findAll();
     }
 
     @GetMapping("/employees/{id}")
-    public Employee findById(@PathVariable Integer id) {
+    public EmployeeResponse findById(@PathVariable Integer id) {
         return employeeService.findById(id);
     }
 
     @PostMapping("/employees")
     @ResponseStatus(HttpStatus.CREATED)
-    public Employee addEmployee(@RequestBody Employee employee) {
-        return employeeService.save(employee);
+    public EmployeeResponse addEmployee(@RequestBody EmployeeRequest request) {
+        return employeeService.save(request);
     }
 
     @PutMapping("/employees/{id}")
-    public Employee updateEmployee(@PathVariable Integer id, @RequestBody Employee employee) {
-        return employeeService.update(id, employee);
+    public EmployeeResponse updateEmployee(@PathVariable Integer id, @RequestBody EmployeeRequest request) {
+        return employeeService.update(id, request);
     }
 
     @DeleteMapping("/employees/{id}")
