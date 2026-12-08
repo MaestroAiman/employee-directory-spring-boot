@@ -4,6 +4,9 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.HashSet;
+import java.util.Set;
+
 // Donnees envoyees par le client pour creer ou modifier un employe : pas d'id, gere par la base.
 // Les tailles maximales suivent la convention habituelle de ce cours (VARCHAR(45) pour les noms,
 // VARCHAR(100) pour l'email) : aucun script SQL de la table employee n'est present dans le depot pour le confirmer.
@@ -21,6 +24,13 @@ public class EmployeeRequest {
     @Email(message = "L'email doit etre valide")
     @Size(max = 100, message = "L'email ne doit pas depasser 100 caracteres")
     private String email;
+
+    // Section 9 : associations optionnelles, pas de validation dessus (un employe peut n'avoir ni
+    // departement, ni competence, ni telephone/poste).
+    private Integer departmentId;
+    private Set<Integer> skillIds = new HashSet<>();
+    private String phone;
+    private String jobTitle;
 
     public EmployeeRequest() {}
 
@@ -49,5 +59,33 @@ public class EmployeeRequest {
     }
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Integer getDepartmentId() {
+        return departmentId;
+    }
+    public void setDepartmentId(Integer departmentId) {
+        this.departmentId = departmentId;
+    }
+
+    public Set<Integer> getSkillIds() {
+        return skillIds;
+    }
+    public void setSkillIds(Set<Integer> skillIds) {
+        this.skillIds = skillIds;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getJobTitle() {
+        return jobTitle;
+    }
+    public void setJobTitle(String jobTitle) {
+        this.jobTitle = jobTitle;
     }
 }

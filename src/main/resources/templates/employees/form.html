@@ -26,6 +26,28 @@
             <input type="text" class="form-control" th:field="*{email}">
             <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
         </div>
+        <div class="mb-3">
+            <label class="form-label">Telephone</label>
+            <input type="text" class="form-control" th:field="*{phone}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Poste</label>
+            <input type="text" class="form-control" th:field="*{jobTitle}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Departement</label>
+            <select class="form-select" th:field="*{departmentId}">
+                <option value="">-- Aucun --</option>
+                <option th:each="department : ${departments}" th:value="${department.id}" th:text="${department.name}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label d-block">Competences</label>
+            <div class="form-check form-check-inline" th:each="skill : ${skills}">
+                <input class="form-check-input" type="checkbox" th:field="*{skillIds}" th:value="${skill.id}">
+                <label class="form-check-label" th:text="${skill.name}"></label>
+            </div>
+        </div>
         <button type="submit" class="btn btn-success"
                 th:text="${employeeId != null} ? 'Mettre a jour' : 'Enregistrer'">Enregistrer</button>
     </form>

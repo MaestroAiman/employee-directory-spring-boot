@@ -5,7 +5,9 @@ import org.example.course.dto.EmployeeResponse;
 import org.example.course.entity.Employee;
 import org.example.course.exception.EmployeeNotFoundException;
 import org.example.course.mapper.EmployeeMapper;
+import org.example.course.repository.DepartmentRepository;
 import org.example.course.repository.EmployeeRepository;
+import org.example.course.repository.SkillRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,12 +22,18 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-// Test unitaire pur : pas de contexte Spring, EmployeeRepository et EmployeeMapper sont mockes.
+// Test unitaire pur : pas de contexte Spring, tous les repositories et le mapper sont mockes.
 @ExtendWith(MockitoExtension.class)
 class EmployeeServiceImplTest {
 
     @Mock
     private EmployeeRepository employeeRepository;
+
+    @Mock
+    private DepartmentRepository departmentRepository;
+
+    @Mock
+    private SkillRepository skillRepository;
 
     @Mock
     private EmployeeMapper employeeMapper;

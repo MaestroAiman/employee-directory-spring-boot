@@ -25,6 +25,8 @@
             <th>Prenom</th>
             <th>Nom</th>
             <th>Email</th>
+            <th>Departement</th>
+            <th>Competences</th>
             <th></th>
         </tr>
         </thead>
@@ -33,6 +35,12 @@
             <td th:text="${employee.firstName}"></td>
             <td th:text="${employee.lastName}"></td>
             <td th:text="${employee.email}"></td>
+            <td th:text="${employee.department != null} ? ${employee.department.name} : '-'"></td>
+            <td>
+                <span th:each="skill, iterStat : ${employee.skills}">
+                    <span th:text="${skill.name}"></span><span th:if="${!iterStat.last}">, </span>
+                </span>
+            </td>
             <td class="text-end">
                 <a class="btn btn-sm btn-outline-primary" sec:authorize="hasRole('MANAGER')"
                    th:href="@{/employees/{id}/edit(id=${employee.id})}">Modifier</a>
