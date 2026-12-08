@@ -12,12 +12,38 @@ Base URL : `/api`
 | PUT     | `/api/employees/{id}`| MANAGER     | 200 OK      | 400, 401, 403, 404, 500 |
 | DELETE  | `/api/employees/{id}`| ADMIN       | 204 No Content | 401, 403, 404, 500 |
 
+## Departements et competences (section 9, lecture seule)
+
+| Methode | URL                  | Role requis | Succes      | Erreurs possibles |
+|---------|----------------------|-------------|-------------|--------------------|
+| GET     | `/api/departments`   | EMPLOYEE    | 200 OK      | 401, 403, 500 |
+| GET     | `/api/skills`        | EMPLOYEE    | 200 OK      | 401, 403, 500 |
+
+```json
+[ { "id": 1, "name": "Ingenierie" }, { "id": 2, "name": "Ressources Humaines" } ]
+```
+
+```json
+[ { "id": 1, "name": "Java" }, { "id": 2, "name": "Spring" } ]
+```
+
 Toute autre route sous `/api/**` est refusee par defaut (403).
 
 ### Corps de requete (`EmployeeRequest`)
 
+`departmentId`, `skillIds`, `phone` et `jobTitle` sont optionnels (section 9) : un employe peut
+n'avoir ni departement, ni competence, ni telephone/poste.
+
 ```json
-{ "firstName": "Leila", "lastName": "Idrissi", "email": "leila.idrissi@example.com" }
+{
+  "firstName": "Leila",
+  "lastName": "Idrissi",
+  "email": "leila.idrissi@example.com",
+  "departmentId": 1,
+  "skillIds": [1, 2],
+  "phone": "0600000000",
+  "jobTitle": "Developpeuse"
+}
 ```
 
 Voir les exemples [`docs/examples/new-employee.json`](examples/new-employee.json) et
@@ -25,8 +51,20 @@ Voir les exemples [`docs/examples/new-employee.json`](examples/new-employee.json
 
 ### Corps de reponse (`EmployeeResponse`)
 
+`department` et `phone`/`jobTitle` sont `null` si l'employe n'a pas de departement/profil ;
+`skills` est un tableau vide si l'employe n'a aucune competence.
+
 ```json
-{ "id": 1, "firstName": "Leila", "lastName": "Idrissi", "email": "leila.idrissi@example.com" }
+{
+  "id": 1,
+  "firstName": "Leila",
+  "lastName": "Idrissi",
+  "email": "leila.idrissi@example.com",
+  "department": { "id": 1, "name": "Ingenierie" },
+  "skills": [ { "id": 1, "name": "Java" }, { "id": 2, "name": "Spring" } ],
+  "phone": "0600000000",
+  "jobTitle": "Developpeuse"
+}
 ```
 
 ## Authentification
@@ -62,7 +100,8 @@ Toutes les erreurs de l'API REST ont la meme forme :
 ### Validation (`EmployeeRequest`)
 
 `firstName` et `lastName` : obligatoires, 45 caracteres maximum. `email` : obligatoire, format email,
-100 caracteres maximum. Une erreur de validation renvoie 400 avec le detail par champ :
+100 caracteres maximum. `departmentId`, `skillIds`, `phone` et `jobTitle` n'ont aucune contrainte
+de validation (tous optionnels). Une erreur de validation renvoie 400 avec le detail par champ :
 
 ```json
 {
