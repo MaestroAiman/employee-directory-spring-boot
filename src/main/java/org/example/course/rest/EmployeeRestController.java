@@ -2,6 +2,7 @@ package org.example.course.rest;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import org.example.course.dto.EmployeeRequest;
 import org.example.course.dto.EmployeeResponse;
 import org.example.course.service.EmployeeService;
@@ -38,12 +39,12 @@ public class EmployeeRestController {
 
     @PostMapping("/employees")
     @ResponseStatus(HttpStatus.CREATED)
-    public EmployeeResponse addEmployee(@RequestBody EmployeeRequest request) {
+    public EmployeeResponse addEmployee(@Valid @RequestBody EmployeeRequest request) {
         return employeeService.save(request);
     }
 
     @PutMapping("/employees/{id}")
-    public EmployeeResponse updateEmployee(@PathVariable Integer id, @RequestBody EmployeeRequest request) {
+    public EmployeeResponse updateEmployee(@PathVariable Integer id, @Valid @RequestBody EmployeeRequest request) {
         return employeeService.update(id, request);
     }
 

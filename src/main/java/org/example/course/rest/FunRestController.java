@@ -10,11 +10,8 @@ public class FunRestController {
     @Value("${coach.name}")
     private String name;
 
-    @GetMapping("/")
-    public String myHello() {
-        return "Hello " + name;
-    }
-
+    // myHello()/@GetMapping("/") a ete retire (section 6) : "/" doit maintenant rediriger vers
+    // /employees (voir HomeController), et Spring refuse deux handlers sur la meme route.
     @GetMapping("/workout")
     public String  myWorkout() {
         return "Work Hard " + name;

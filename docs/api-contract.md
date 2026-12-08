@@ -49,8 +49,22 @@ Toutes les erreurs de l'API REST ont la meme forme :
 
 | Status | Cause |
 |--------|-------|
-| 400    | Corps de requete JSON illisible ou mal forme, ou validation echouee (section 6) |
+| 400    | Corps de requete JSON illisible ou mal forme, ou validation echouee |
 | 401    | Authentification manquante ou invalide |
 | 403    | Authentifie, mais role insuffisant pour cette operation |
 | 404    | Employe introuvable pour l'id donne |
 | 500    | Erreur interne inattendue (message neutre ; la cause reelle est loguee cote serveur) |
+
+### Validation (`EmployeeRequest`)
+
+`firstName` et `lastName` : obligatoires, 45 caracteres maximum. `email` : obligatoire, format email,
+100 caracteres maximum. Une erreur de validation renvoie 400 avec le detail par champ :
+
+```json
+{
+  "status": 400,
+  "message": "Validation echouee",
+  "timestamp": "2026-12-08T10:15:30",
+  "errors": { "firstName": "Le prenom est obligatoire", "email": "L'email doit etre valide" }
+}
+```
