@@ -33,6 +33,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public List<EmployeeResponse> search(String keyword) {
+        List<Employee> employees = (keyword == null || keyword.isBlank())
+                ? employeeRepository.findAllByOrderByLastNameAscFirstNameAsc()
+                : employeeRepository.searchByKeyword(keyword.trim());
+        return employees.stream().map(employeeMapper::toResponse).toList();
+    }
+
+    @Override
     public EmployeeResponse findById(Integer id) {
         return employeeMapper.toResponse(findEntityById(id));
     }

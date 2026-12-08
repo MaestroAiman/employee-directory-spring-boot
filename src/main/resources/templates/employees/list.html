@@ -10,7 +10,13 @@
 <div class="container">
     <h1 class="mb-4">Employes</h1>
 
-    <a class="btn btn-primary mb-3" th:href="@{/employees/new}">Ajouter un employe</a>
+    <div class="d-flex justify-content-between mb-3">
+        <form class="d-flex gap-2" th:action="@{/employees}" method="get">
+            <input type="text" name="keyword" class="form-control" placeholder="Rechercher par nom ou prenom" th:value="${keyword}">
+            <button type="submit" class="btn btn-outline-secondary">Rechercher</button>
+        </form>
+        <a class="btn btn-primary" th:href="@{/employees/new}">Ajouter un employe</a>
+    </div>
 
     <table class="table table-striped">
         <thead>
@@ -18,6 +24,7 @@
             <th>Prenom</th>
             <th>Nom</th>
             <th>Email</th>
+            <th></th>
         </tr>
         </thead>
         <tbody>
@@ -25,6 +32,13 @@
             <td th:text="${employee.firstName}"></td>
             <td th:text="${employee.lastName}"></td>
             <td th:text="${employee.email}"></td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/employees/{id}/edit(id=${employee.id})}">Modifier</a>
+                <form th:action="@{/employees/{id}/delete(id=${employee.id})}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Supprimer cet employe ?');">Supprimer</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>
