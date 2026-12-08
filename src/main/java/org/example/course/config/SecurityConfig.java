@@ -2,6 +2,7 @@ package org.example.course.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -25,9 +26,10 @@ public class SecurityConfig {
         return new JdbcUserDetailsManager(dataSource);
     }
 
-    // Chaine dediee a l'API REST (/api/**). Le reste de l'application (pages Thymeleaf) n'est pas
-    // encore protege : ce sera fait en section 8 avec une deuxieme chaine de securite.
+    // Chaine n1 (la plus prioritaire) : API REST. Reprise telle quelle depuis la section 5, seulement
+    // deplacee dans cette classe avec un @Order explicite puisqu'il y a maintenant deux chaines.
     @Bean
+    @Order(1)
     public SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
         http
                 .securityMatcher("/api/**")
@@ -42,6 +44,34 @@ public class SecurityConfig {
                 // Pas de cookie de session (Basic Auth + STATELESS) : l'API n'est pas exposee au risque
                 // que CSRF protege (une attaque CSRF s'appuie sur un cookie envoye automatiquement par le navigateur).
                 .csrf(csrf -> csrf.disable());
+        return http.build();
+    }
+
+    // Chaine n2 : pages Thymeleaf (section 8). Session classique + formulaire de login : ici CSRF reste
+    // actif, les formulaires Thymeleaf (th:action) ajoutent automatiquement le jeton cache necessaire.
+    @Bean
+    @Order(2)
+    public SecurityFilterChain webSecurityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(auth -> auth
+                        // "/error" doit rester public : quand la chaine API (n1) rejette une requete avec
+                        // sendError (401/403), le conteneur transfere en interne vers /error, qui ne correspond
+                        // pas a /api/** et retombe donc ici. Sans ce permitAll, cette chaine redirigerait
+                        // ce transfert vers /login et ecraserait le vrai statut 401/403 de l'API.
+                        .requestMatchers("/login", "/error", "/css/**", "/js/**", "/images/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/employees/*/delete").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/employees/new", "/employees/*/edit").hasRole("MANAGER")
+                        .requestMatchers(HttpMethod.POST, "/employees", "/employees/*").hasRole("MANAGER")
+                        .requestMatchers(HttpMethod.GET, "/employees", "/employees/**").hasRole("EMPLOYEE")
+                        .anyRequest().authenticated())
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .permitAll())
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll())
+                .exceptionHandling(exception -> exception
+                        .accessDeniedPage("/access-denied"));
         return http.build();
     }
 }

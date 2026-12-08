@@ -47,13 +47,17 @@ Toutes les erreurs de l'API REST ont la meme forme :
 }
 ```
 
-| Status | Cause |
-|--------|-------|
-| 400    | Corps de requete JSON illisible ou mal forme, ou validation echouee |
-| 401    | Authentification manquante ou invalide |
-| 403    | Authentifie, mais role insuffisant pour cette operation |
-| 404    | Employe introuvable pour l'id donne |
-| 500    | Erreur interne inattendue (message neutre ; la cause reelle est loguee cote serveur) |
+| Status | Cause | Corps |
+|--------|-------|-------|
+| 400    | Corps de requete JSON illisible ou mal forme, ou validation echouee | `ApiError` |
+| 401    | Authentification manquante ou invalide | format par defaut de Spring Boot (`/error`) |
+| 403    | Authentifie, mais role insuffisant pour cette operation | format par defaut de Spring Boot (`/error`) |
+| 404    | Employe introuvable pour l'id donne | `ApiError` |
+| 500    | Erreur interne inattendue (message neutre ; la cause reelle est loguee cote serveur) | `ApiError` |
+
+401 et 403 sont rejetes par Spring Security avant d'atteindre un controller (donc avant
+`RestExceptionHandler`) : leur corps est celui, generique, du `/error` par defaut de Spring Boot
+(`{"timestamp", "status", "error", "path"}`), pas `ApiError`.
 
 ### Validation (`EmployeeRequest`)
 

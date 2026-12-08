@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Employes</title>
@@ -15,7 +15,8 @@
             <input type="text" name="keyword" class="form-control" placeholder="Rechercher par nom ou prenom" th:value="${keyword}">
             <button type="submit" class="btn btn-outline-secondary">Rechercher</button>
         </form>
-        <a class="btn btn-primary" th:href="@{/employees/new}">Ajouter un employe</a>
+        <!-- Masquage cosmetique uniquement : la vraie protection est la regle cote serveur (SecurityConfig). -->
+        <a class="btn btn-primary" sec:authorize="hasRole('MANAGER')" th:href="@{/employees/new}">Ajouter un employe</a>
     </div>
 
     <table class="table table-striped">
@@ -33,8 +34,10 @@
             <td th:text="${employee.lastName}"></td>
             <td th:text="${employee.email}"></td>
             <td class="text-end">
-                <a class="btn btn-sm btn-outline-primary" th:href="@{/employees/{id}/edit(id=${employee.id})}">Modifier</a>
-                <form th:action="@{/employees/{id}/delete(id=${employee.id})}" method="post" class="d-inline">
+                <a class="btn btn-sm btn-outline-primary" sec:authorize="hasRole('MANAGER')"
+                   th:href="@{/employees/{id}/edit(id=${employee.id})}">Modifier</a>
+                <form th:action="@{/employees/{id}/delete(id=${employee.id})}" method="post" class="d-inline"
+                      sec:authorize="hasRole('ADMIN')">
                     <button type="submit" class="btn btn-sm btn-outline-danger"
                             onclick="return confirm('Supprimer cet employe ?');">Supprimer</button>
                 </form>
