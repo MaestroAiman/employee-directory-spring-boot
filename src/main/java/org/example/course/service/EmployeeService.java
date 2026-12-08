@@ -9,7 +9,6 @@ public interface EmployeeService {
 
     List<EmployeeResponse> findAll();
 
-    // keyword null ou vide : tous les employes. Sinon, recherche "contient" sur prenom/nom (section 7).
     List<EmployeeResponse> search(String keyword);
 
     EmployeeResponse findById(Integer id);

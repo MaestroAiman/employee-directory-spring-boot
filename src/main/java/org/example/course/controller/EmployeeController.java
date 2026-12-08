@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.stream.Collectors;
 
-// Controller MVC (pages Thymeleaf), distinct du controller REST : meme EmployeeService, mais pas la meme vue.
 @Controller
 @RequestMapping("/employees")
 public class EmployeeController {
@@ -58,7 +57,6 @@ public class EmployeeController {
             return "employees/form";
         }
         employeeService.save(employeeRequest);
-        // Post/Redirect/Get : apres l'enregistrement, on redirige vers la liste au lieu de rendre une vue directement.
         return "redirect:/employees";
     }
 
@@ -99,7 +97,6 @@ public class EmployeeController {
         return "redirect:/employees";
     }
 
-    // Listes utilisees par le formulaire (liste deroulante des departements, cases a cocher des competences).
     private void addFormReferenceData(Model model) {
         model.addAttribute("departments", departmentService.findAll());
         model.addAttribute("skills", skillService.findAll());

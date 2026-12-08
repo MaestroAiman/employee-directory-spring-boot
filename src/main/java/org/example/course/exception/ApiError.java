@@ -3,13 +3,11 @@ package org.example.course.exception;
 import java.time.LocalDateTime;
 import java.util.Map;
 
-// Forme unique des erreurs renvoyees par l'API REST, quel que soit le controller.
 public class ApiError {
 
     private int status;
     private String message;
     private LocalDateTime timestamp;
-    // Rempli uniquement pour une erreur de validation (section 6) : champ -> message. Null sinon.
     private Map<String, String> errors;
 
     public ApiError() {}

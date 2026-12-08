@@ -7,9 +7,6 @@ import jakarta.validation.constraints.Size;
 import java.util.HashSet;
 import java.util.Set;
 
-// Donnees envoyees par le client pour creer ou modifier un employe : pas d'id, gere par la base.
-// Les tailles maximales suivent la convention habituelle de ce cours (VARCHAR(45) pour les noms,
-// VARCHAR(100) pour l'email) : aucun script SQL de la table employee n'est present dans le depot pour le confirmer.
 public class EmployeeRequest {
 
     @NotBlank(message = "Le prenom est obligatoire")
@@ -25,8 +22,6 @@ public class EmployeeRequest {
     @Size(max = 100, message = "L'email ne doit pas depasser 100 caracteres")
     private String email;
 
-    // Section 9 : associations optionnelles, pas de validation dessus (un employe peut n'avoir ni
-    // departement, ni competence, ni telephone/poste).
     private Integer departmentId;
     private Set<Integer> skillIds = new HashSet<>();
     private String phone;

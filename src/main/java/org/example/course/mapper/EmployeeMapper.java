@@ -15,8 +15,6 @@ import java.util.stream.Collectors;
 @Component
 public class EmployeeMapper {
 
-    // Ne touche pas aux associations (department/profile/skills) : elles ont besoin de requetes
-    // repository (resolution des ids recus), ce qui reste du ressort du Service, pas du mapper.
     public Employee toEntity(EmployeeRequest request) {
         return new Employee(request.getFirstName(), request.getLastName(), request.getEmail());
     }
@@ -27,8 +25,6 @@ public class EmployeeMapper {
         employee.setEmail(request.getEmail());
     }
 
-    // Appele dans la transaction du Service (open-in-view=false) : department/profile/skills sont LAZY,
-    // les lire ici hors transaction leverait une LazyInitializationException.
     public EmployeeResponse toResponse(Employee employee) {
         EmployeeResponse response = new EmployeeResponse(employee.getId(), employee.getFirstName(),
                 employee.getLastName(), employee.getEmail());

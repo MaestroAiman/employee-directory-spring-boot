@@ -1,6 +1,3 @@
--- Section 5 : tables attendues par JdbcUserDetailsManager (schema standard de Spring Security).
--- A executer manuellement sur la base employee_directory (ddl-auto reste "validate").
-
 CREATE TABLE users (
     username VARCHAR(50)  NOT NULL PRIMARY KEY,
     password VARCHAR(500) NOT NULL,

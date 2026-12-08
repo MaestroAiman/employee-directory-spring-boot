@@ -15,7 +15,6 @@
             <input type="text" name="keyword" class="form-control" placeholder="Rechercher par nom ou prenom" th:value="${keyword}">
             <button type="submit" class="btn btn-outline-secondary">Rechercher</button>
         </form>
-        <!-- Masquage cosmetique uniquement : la vraie protection est la regle cote serveur (SecurityConfig). -->
         <a class="btn btn-primary" sec:authorize="hasRole('MANAGER')" th:href="@{/employees/new}">Ajouter un employe</a>
     </div>
 

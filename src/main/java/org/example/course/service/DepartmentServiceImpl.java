@@ -7,7 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-// Service en lecture seule : les departements sont des donnees de reference, jamais modifiees par l'application.
 @Service
 @Transactional(readOnly = true)
 public class DepartmentServiceImpl implements DepartmentService {

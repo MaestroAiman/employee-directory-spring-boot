@@ -22,7 +22,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-// Test unitaire pur : pas de contexte Spring, tous les repositories et le mapper sont mockes.
 @ExtendWith(MockitoExtension.class)
 class EmployeeServiceImplTest {
 

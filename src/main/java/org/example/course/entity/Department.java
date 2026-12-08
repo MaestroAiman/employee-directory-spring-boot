@@ -17,9 +17,6 @@ public class Department {
     @Column(name = "name")
     private String name;
 
-    // Cote inverse (non proprietaire) de la relation Employee -> Department : mappedBy pointe vers le
-    // champ "department" de Employee. Pas de cascade de suppression : supprimer un departement ne doit
-    // jamais supprimer les employes qui y sont rattaches.
     @OneToMany(mappedBy = "department")
     private List<Employee> employees = new ArrayList<>();
 

@@ -1,5 +1,3 @@
--- Section 9 : donnees de reference (departements et competences). A executer apres le script 03.
-
 INSERT INTO department (name) VALUES
     ('Ingenierie'),
     ('Ressources Humaines'),

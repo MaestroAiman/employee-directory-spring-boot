@@ -22,14 +22,10 @@ public class Employee {
     @Column(name="email")
     private String email;
 
-    // LAZY partout (section 9) : rien n'est charge depuis la base tant que le champ n'est pas lu explicitement.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
     private Department department;
 
-    // Cote proprietaire de la relation 1-1 (la cle etrangere profile_id est portee par employee) :
-    // c'est ce qui permet au chargement paresseux de fonctionner reellement. cascade=ALL + orphanRemoval
-    // signifient qu'un EmployeeProfile vit et meurt avec son Employee (cree, mis a jour ou supprime via lui).
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @JoinColumn(name = "profile_id", unique = true)
     private EmployeeProfile profile;

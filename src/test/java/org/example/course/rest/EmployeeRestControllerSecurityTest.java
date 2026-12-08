@@ -19,8 +19,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.mockito.Mockito.when;
 
-// Verifie uniquement les regles d'autorisation de SecurityConfig : @WithMockUser simule un utilisateur
-// deja authentifie avec un role donne, sans jamais interroger la base (pas de test d'integration).
 @WebMvcTest(EmployeeRestController.class)
 @Import(SecurityConfig.class)
 class EmployeeRestControllerSecurityTest {
@@ -31,8 +29,6 @@ class EmployeeRestControllerSecurityTest {
     @MockitoBean
     private EmployeeService employeeService;
 
-    // JdbcUserDetailsManager (bean de SecurityConfig) a besoin d'une DataSource pour etre construit ;
-    // on la simule car ces tests n'authentifient jamais via la base.
     @MockitoBean
     private DataSource dataSource;
 

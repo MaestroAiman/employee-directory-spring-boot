@@ -17,7 +17,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-// Verifie le contrat de validation (section 6) : 400 avec la liste champ -> message.
 @WebMvcTest(EmployeeRestController.class)
 @Import(SecurityConfig.class)
 class EmployeeRestControllerValidationTest {
@@ -28,7 +27,6 @@ class EmployeeRestControllerValidationTest {
     @MockitoBean
     private EmployeeService employeeService;
 
-    // Voir EmployeeRestControllerSecurityTest : DataSource mockee, requise par le bean JdbcUserDetailsManager.
     @MockitoBean
     private DataSource dataSource;
 

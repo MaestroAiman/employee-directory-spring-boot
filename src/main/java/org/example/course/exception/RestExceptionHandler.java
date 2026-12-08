@@ -14,7 +14,6 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-// basePackages limite cet advice aux controllers REST : les pages Thymeleaf ont leur propre gestion d'erreurs (section 7).
 @RestControllerAdvice(basePackages = "org.example.course.rest")
 public class RestExceptionHandler {
 
@@ -43,7 +42,6 @@ public class RestExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleGeneric(Exception ex) {
-        // La cause reelle est loguee cote serveur : elle n'est jamais renvoyee au client (securite).
         log.error("Erreur inattendue sur l'API", ex);
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur interne du serveur");
     }

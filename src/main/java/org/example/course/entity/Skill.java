@@ -36,10 +36,6 @@ public class Skill {
         this.name = name;
     }
 
-    // Cle naturelle : "name" est UNIQUE en base, donc deux Skill avec le meme nom representent la meme
-    // competence, meme si l'un vient d'une requete et l'autre a ete recharge independamment (deux ids
-    // differents dans une session Hibernate differente ne devraient pas se produire ici, mais egaler sur
-    // l'id seul casserait equals() pour une instance pas encore persistee, sans id).
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

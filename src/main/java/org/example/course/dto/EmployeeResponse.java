@@ -4,7 +4,6 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-// Donnees renvoyees au client : jamais l'entite Employee directement.
 public class EmployeeResponse {
 
     private Integer id;

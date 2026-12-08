@@ -7,7 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-// Service en lecture seule : les competences sont des donnees de reference, jamais modifiees par l'application.
 @Service
 @Transactional(readOnly = true)
 public class SkillServiceImpl implements SkillService {
