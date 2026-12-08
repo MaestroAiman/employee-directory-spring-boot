@@ -129,4 +129,15 @@ probleme dit "N+1 selects".
 necessaires), mais combine a un acces en boucle dans la vue, il multiplie les allers-retours vers
 la base au lieu d'un chargement groupe.
 
-*(Le correctif par `LEFT JOIN FETCH` sera documente ici dans le prochain commit.)*
+**Solution** : `EmployeeRepository.findAllWithAssociations()` et `.searchWithAssociations(...)`
+utilisent `LEFT JOIN FETCH` sur `department`, `profile` et `skills`, avec `DISTINCT` pour eviter
+les doublons que la jointure sur la collection `skills` introduirait. `EmployeeServiceImpl`
+appelle desormais ces methodes : une seule requete SQL (verifiable avec `show-sql`) suffit a
+charger la liste complete, associations incluses.
+
+**Limites** : cette solution ne convient que lorsque toutes les associations sont utiles a
+l'affichage (ce qui est le cas de `employees/list.html`). Si on n'affichait pas les competences,
+le `JOIN FETCH` sur `skills` chargerait des donnees inutiles pour rien. Un `JOIN FETCH` sur
+plusieurs collections en meme temps (ici une seule, `skills`) peut aussi lever une
+`MultipleBagFetchException` si on en ajoutait une seconde avec des `List` : utiliser des `Set`
+comme c'est le cas ici evite ce probleme.

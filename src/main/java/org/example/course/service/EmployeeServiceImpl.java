@@ -39,7 +39,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public List<EmployeeResponse> findAll() {
-        return employeeRepository.findAllByOrderByLastNameAscFirstNameAsc().stream()
+        // findAllWithAssociations() charge department/profile/skills par JOIN FETCH :
+        // evite le probleme N+1 (voir README) que provoquerait un acces LAZY par employe.
+        return employeeRepository.findAllWithAssociations().stream()
                 .map(employeeMapper::toResponse)
                 .toList();
     }
@@ -47,8 +49,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public List<EmployeeResponse> search(String keyword) {
         List<Employee> employees = (keyword == null || keyword.isBlank())
-                ? employeeRepository.findAllByOrderByLastNameAscFirstNameAsc()
-                : employeeRepository.searchByKeyword(keyword.trim());
+                ? employeeRepository.findAllWithAssociations()
+                : employeeRepository.searchWithAssociations(keyword.trim());
         return employees.stream().map(employeeMapper::toResponse).toList();
     }
 
